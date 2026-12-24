@@ -244,7 +244,7 @@ print(format_report(seen_report(a, b, old_only)))
 
 ## 7. 待辦
 
-1. Demo 改用最終版 checkpoint。
+1. ~~Demo 改用最終版 checkpoint~~（已用最終版 ep35、beam 5 實測手寫輸入，辨識正確）。
 2. （選擇性）mwft2 短式子退步的原因：`--recover-label` 帶回衝突寫法的影響。改規則會動到 `CLAUDE.md`「資料」【凍結】，需先組內確認。
 
 ## 8. 審查重點
