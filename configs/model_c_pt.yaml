@@ -1,0 +1,27 @@
+# 模型 C：MathWriting 預訓練（A–C 共用做法，12/15 決定；見 docs/pretrain-finetune-guide.md）
+# 負責：pegasus31197。與 model_c_mwpt.yaml 只差資料：剔除與開發集、test 相同的式子（乾淨版）。
+#
+#   python -m scripts.prepare_mathwriting --out data/mathwriting_clean --no-png --exclude-tsv data/crohme_dev/val.tsv data/processed/test.tsv
+#   python -m src.train.train --config configs/model_c_pt.yaml --out runs/c_pt
+#
+# model 區段必須與 model_c.yaml、model_c_ft.yaml 完全相同（權重才接得上）。
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 20           # 約 10 萬筆 × 20 ≈ 205 萬筆次，比 CROHME 200 epoch（168 萬）略多
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 2000
+  min_lr_ratio: 0.01
+
+data:
+  root: data/mathwriting_clean  # 乾淨版 MathWriting（只有 train）
+  name: mathwriting-clean
+  val_root: data/processed # 用 CROHME val 監控遷移效果

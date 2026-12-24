@@ -1,0 +1,21 @@
+# 模型 D：微調預訓練 TrOCR（microsoft/trocr-small-handwritten）
+# 負責：joe20051119。說明見 src/models/model_d.py。
+#
+# 訓練：python -m src.train.train_d --config configs/model_d.yaml --out runs/d_crohme
+# 沒寫的鍵用 src/train/train_d.py 的 MODEL_DEFAULTS、TRAIN_DEFAULTS、DATA_DEFAULTS。
+model:
+  name: d
+  pretrained: microsoft/trocr-small-handwritten
+  image_mode: pad      # pad：白邊補成正方形再縮放；resize：直接縮放（兩種都要記錄 val ExpRate）
+
+train:
+  epochs: 20           # 【TBD】D 的訓練預算待組內決定
+  batch_size: 16
+  lr: 5.0e-5           # 微調常見起點（指南第 3 節）
+  weight_decay: 0.01
+  warmup_steps: 500
+  min_lr_ratio: 0.01
+
+data:
+  root: data/processed
+  name: crohme

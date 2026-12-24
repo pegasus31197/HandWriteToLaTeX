@@ -1,0 +1,15 @@
+/* min-height：先留好位置，熱力圖出現時不會把下面的符號方塊往下推 */
+.hme-heat {
+  font-family: var(--font); display: flex; flex-direction: column; gap: 8px; min-height: 324px;
+}
+.hme-heat .syms { display: flex; flex-wrap: wrap; gap: 4px; }
+.hme-heat .sym {
+  min-width: 30px; height: 32px; padding: 0 8px; border-radius: 5px; cursor: pointer;
+  font-size: 17px; font-family: "Cambria Math", "Times New Roman", serif;
+  border: 1px solid var(--border-color-primary); background: var(--background-fill-primary);
+  color: var(--body-text-color);
+}
+.hme-heat .sym.on { background: var(--color-accent); border-color: var(--color-accent); color: white; }
+.hme-heat .sym:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.hme-heat img { width: 100%; max-height: 220px; object-fit: contain; background: black; border-radius: 6px; }
+.hme-heat .note { font-size: 12px; color: var(--body-text-color-subdued); }

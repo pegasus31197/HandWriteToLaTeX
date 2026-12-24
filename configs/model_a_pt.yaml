@@ -1,0 +1,27 @@
+# 模型 A：MathWriting 預訓練（A–C 共用做法，12/15 決定；見 docs/pretrain-finetune-guide.md）
+# 負責：billy0621
+#
+#   python -m scripts.prepare_mathwriting --out data/mathwriting_clean --no-png --exclude-tsv data/crohme_dev/val.tsv data/processed/test.tsv
+#   python -m src.train.train --config configs/model_a_pt.yaml --out /content/drive/MyDrive/hw2latex/runs/a_pt --stop-after 5
+#
+# model 區段必須與 model_a.yaml、model_a_ft.yaml 完全相同（權重才接得上）。
+model:
+  name: a
+  embed_dim: 256
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.3
+
+train:
+  epochs: 20
+  batch_size: 16
+  num_workers: 2       # Colab 只有 2 個 CPU 核心
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 2000
+  min_lr_ratio: 0.01
+
+data:
+  root: data/mathwriting_clean
+  name: mathwriting-clean
+  val_root: data/processed

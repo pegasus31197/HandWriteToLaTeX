@@ -1,0 +1,28 @@
+# 模型 C：MathWriting 預訓練後在 CROHME 微調（A–C 共用做法，12/15 決定；見 docs/pretrain-finetune-guide.md）
+# 負責：pegasus31197。與 model_c_mwft_reg.yaml 只差 init_from（改用乾淨版預訓練）與 data.name。
+#
+#   python -m src.train.train --config configs/model_c_ft.yaml --out runs/c_ft
+#
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 100
+  batch_size: 16
+  lr: 1.0e-4
+  warmup_steps: 500
+  min_lr_ratio: 0.01
+  init_from: runs/c_pt/last.pt
+  label_smoothing: 0.1
+  weight_decay: 0.05                # 原本 1e-4，在 AdamW 下幾乎沒作用
+  decay_norm_bias_embedding: false  # 調大 weight decay 時，norm、bias、embedding 不做
+  ema_decay: 0.999                  # 約平均最近 1,000 步（約 2 個 epoch）的權重
+
+data:
+  root: data/processed
+  name: crohme-pt  # best 檔名：c_crohme-pt_ep{N}_exp{val}.pt

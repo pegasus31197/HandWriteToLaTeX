@@ -1,0 +1,26 @@
+# 模型 C：MathWriting 預訓練後，在 CROHME 上微調（實驗）
+# 負責：pegasus31197。先跑完 model_c_mwpt.yaml。
+#
+#   python -m src.train.train --config configs/model_c_mwft.yaml --out runs/c_mwft
+#
+# model 區段必須與 model_c_mwpt.yaml 完全相同。
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 100          # 從預訓練權重出發，不需要像從頭訓練那樣跑 200 個 epoch
+  batch_size: 16
+  lr: 1.0e-4           # 比從頭訓練（3e-4）低，避免洗掉預訓練學到的東西
+  weight_decay: 1.0e-4
+  warmup_steps: 500
+  min_lr_ratio: 0.01
+  init_from: runs/c_mwpt/last.pt  # 預訓練最後一個 epoch 的權重
+
+data:
+  root: data/processed
+  name: crohme-mwft    # best 檔名：c_crohme-mwft_ep{N}_exp{val}.pt，與只用 CROHME 的區分

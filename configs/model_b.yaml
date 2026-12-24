@@ -1,0 +1,19 @@
+model:
+  name: b
+  embed_dim: 256
+  hidden_dim: 256
+  attn_dim: 256
+  coverage_kernel: 5
+  dropout: 0.3
+
+train:
+  epochs: 200
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 1000
+  min_lr_ratio: 0.01
+
+data:
+  root: data/processed
+  name: crohme

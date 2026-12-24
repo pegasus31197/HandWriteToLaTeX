@@ -1,0 +1,24 @@
+# 模型 C：DenseNet-B encoder（A–C 共用，不在這裡設定）+ Transformer decoder
+# 負責：pegasus31197。超參數參考 BTTR / CoMER 在 CROHME 上的設定。
+#
+# 訓練：python -m src.train.train --config configs/model_c.yaml --out runs/c_crohme
+# train / data 沒寫的鍵用 src/train/train.py 的 TRAIN_DEFAULTS、DATA_DEFAULTS。
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 200          # A–C 一律 200 個 epoch（CLAUDE.md「訓練」）
+  batch_size: 16       # 待 5070 上量完 encoder 顯存後統一
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 1000   # Transformer 從頭訓練需要 warmup（12/9 overfit 實驗）
+  min_lr_ratio: 0.01
+
+data:
+  root: data/processed
+  name: crohme

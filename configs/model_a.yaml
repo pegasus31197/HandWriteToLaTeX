@@ -1,0 +1,23 @@
+# 模型 A：DenseNet-B encoder（A–C 共用，不在這裡設定）+ GRU decoder（無 attention）
+# 負責：billy0621
+#
+# 訓練：python -m src.train.train --config configs/model_a.yaml --out runs/a_crohme
+# train / data 沒寫的鍵用 src/train/train.py 的 TRAIN_DEFAULTS、DATA_DEFAULTS。
+model:
+  name: a
+  embed_dim: 256
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.3
+
+train:
+  epochs: 200          # 【TBD】A–C 的訓練預算尚未決定，先和 C 相同
+  batch_size: 16       # 暫定，先和 C 相同
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 1000
+  min_lr_ratio: 0.01
+
+data:
+  root: data/processed
+  name: crohme

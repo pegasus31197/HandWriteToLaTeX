@@ -1,0 +1,77 @@
+# CROHME 2014 標註修正表（由 scripts/prepare_crohme.py 讀取；規則見 CLAUDE.md「資料」）
+# 每行：id <TAB> 原始標註（已去掉外層 $）<TAB> 修正後（送進 normalize 前）
+# 依筆跡判定。多數與 WAP 版標註相同；RIT_2014_191、216、217、225、51 兩邊都錯，為手寫修正。
+# 原始標註與實際讀到的不同時不套用（會列出警告）。
+20_em_27	R_o=\frac{\left( \frac{\beta + 1}{\beta} \right)r_e+ \left(\beta + 2 +\frac{2}{\beta}\right)r_{o}}{2 + \frac{2}${\beta}}	R _ { o } = \frac { ( \frac { \beta + 1 } { \beta } ) r _ { e } + ( \beta + 2 + \frac { 2 } { \beta } ) r _ { o } } { 2 + \frac { 2 } { \beta } }
+26_em_99	\ $10,000 + $1,000 = $11,000	1 0 , 0 0 0 + 1 , 0 0 0 = 1 1 , 0 0 0
+37_em_32	$a_0+a_1x+a_2x^2+\cdots	a _ { 0 } + a _ { 1 } x + a _ { 2 } x ^ { 2 } + \cdots
+516_em_389	92.08553692\ldots \	9 2 . 0 8 5 5 3 6 9 2 \ldots
+518_em_419	p^\alpha - p^{\alpha - 1} \	p ^ { \alpha } - p ^ { \alpha - 1 }
+73_Fabricio	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_Frank	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_Nina	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_alfonso	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_carlos	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_caue	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_david	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_edwin	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_fujita	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_herbert	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_hirata	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_jorge	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_leissi	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_leo	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_maira	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_miguel	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_rosario	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+73_user0	\left| $\frac{a x_0 + b y_0 + c}{\sqrt{a^2 + b^2}} \right|	| \frac { a x _ { 0 } + b y _ { 0 } + c } { \sqrt { a ^ { 2 } + b ^ { 2 } } } |
+MfrDB1250	l o g 5 + \log 4 x = 2	\log 5 + \log 4 x = 2
+MfrDB1252	2 l o g ( x - 3 ) = l o g ( 5 - x )	2 \log ( x - 3 ) = \log ( 5 - x )
+MfrDB1273	\int\limits_{0}^{R} \frac{2 x}{1 + {x^{2}}} dx = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x } { 1 + x ^ { 2 } } d x = \log ( 1 + R ^ { 2 } )
+MfrDB1326	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+MfrDB1688	l o g 5 + \log 4 x = 2	\log 5 + \log 4 x = 2
+MfrDB1690	2 l o g ( x - 3 ) = l o g ( 5 - x )	2 \log ( x - 3 ) = \log ( 5 - x )
+MfrDB1713	\int\limits_{0}^{R} \frac{2 x d x}{1 + {x^{2}}} = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x d x } { 1 + x ^ { 2 } } = \log ( 1 + R ^ { 2 } )
+MfrDB1841	l o g 5 + \log 4 x = 2	\log 5 + \log 4 x = 2
+MfrDB1843	2 l o g ( x - 3 ) = l o g ( 5 - x )	2 \log ( x - 3 ) = \log ( 5 - x )
+MfrDB1864	\int\limits_{0}^{R} \frac{2 x d x}{1 + {x^{2}}} = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x d x } { 1 + x ^ { 2 } } = \log ( 1 + R ^ { 2 } )
+MfrDB1942	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+MfrDB2211	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+MfrDB2293	l o g 5 + \log 4 x = 2	\log 5 + \log 4 x = 2
+MfrDB2422	\int\limits_{0}^{R} \frac{2 x}{1 + {x^{2}}} dx = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x } { 1 + x ^ { 2 } } d x = \log ( 1 + R ^ { 2 } )
+MfrDB2502	2 l o g ( x - 3 ) = l o g ( 5 - x )	2 \log ( x - 3 ) = \log ( 5 - x )
+MfrDB2523	\int\limits_{0}^{R} \frac{2 x}{1 + {x^{2}}} dx = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x } { 1 + x ^ { 2 } } d x = \log ( 1 + R ^ { 2 } )
+MfrDB2841	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+MfrDB2909	l i m ( x + 2 )	\lim ( x + 2 )
+MfrDB3295	\int\limits_{0}^{R} \frac{2 x}{1 + {x^{2}}} dx = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x } { 1 + x ^ { 2 } } d x = \log ( 1 + R ^ { 2 } )
+MfrDB3322	2 l o g ( x - 3 ) = l o g ( 5 - x )	2 \log ( x - 3 ) = \log ( 5 - x )
+MfrDB3379	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+MfrDB3471	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+MfrDB3506	l o g 5 + \log 4 x = 2	\log 5 + \log 4 x = 2
+MfrDB3517	2 l o g ( x - 3 ) = l o g ( 5 - x )	2 \log ( x - 3 ) = \log ( 5 - x )
+MfrDB3529	\int\limits_{0}^{R} \frac{2 x}{1 + {x^{2}}} dx = l o g ( 1 + {R^{2}} )	\int \limits _ { 0 } ^ { R } \frac { 2 x } { 1 + x ^ { 2 } } d x = \log ( 1 + R ^ { 2 } )
+MfrDB3830	\sqrt{x} = 1 {0^{( l o g x ) / 2}}	\sqrt { x } = 1 0 ^ { ( \log x ) / 2 }
+RIT_2014_102	m ^ {'} + N = \lbrack m ^ {'} \rbrack	m ^ { \prime } + N = [ m ^ { \prime } ]
+RIT_2014_117	\frac {1} {\lbrack (k + 1) \pi \rbrack}	\frac { 1 } { [ ( k + 1 ) \pi ] }
+RIT_2014_13	\lbrack P \rbrack	[ P ]
+RIT_2014_133	0 \leq x \leq 2 \Pi	0 \leq x \leq 2 \pi
+RIT_2014_143	| x \parallel y | = | x y |	| x | | y | = | x y |
+RIT_2014_178	x ^ {\frac {p} {q}} = \sqrt {x ^ {p}} ABOVE {q} = \sqrt {x ^ {p}} ABOVE {q}	x ^ { \frac { p } { q } } = \sqrt [ q ] { x ^ { p } } = \sqrt [ q ] { x ^ { p } }
+RIT_2014_189	\sqrt {648 + 648} ABOVE {4} + 8	\sqrt [ 4 ] { 6 4 8 + 6 4 8 } + 8
+RIT_2014_190	B \sin (n \pi y) _ {=} \sin (\pi y) + \frac {1} {5} \sin (3 \pi y)	B \sin ( n \pi y ) = \sin ( \pi y ) + \frac { 1 } { 5 } \sin ( 3 \pi y )
+RIT_2014_191	x \lbrack \infty \rbrack = \lim \limits _ {z \rightarrow 1}} (z - 1) x (z)	x[\infty]=\lim_{z\rightarrow1}(z-1)x(z)
+RIT_2014_195	\sqrt {\sqrt {x} ABOVE {n}} ABOVE {m}	\sqrt [ m ] { \sqrt [ n ] { x } }
+RIT_2014_198	| x \parallel y | = | x y |	| x | | y | = | x y |
+RIT_2014_20	\lbrack e \rbrack	[ e ]
+RIT_2014_207	\sum \limits ^ {n} _ {i = 1} \lbrack i ^ {k + 1} - (i - 1) ^ {k + 1} \rbrack = n ^ {k + 1}	\sum _ { i = 1 } ^ { n } [ i ^ { k + 1 } - ( i - 1 ) ^ { k + 1 } ] = n ^ { k + 1 }
+RIT_2014_216	\lim \limits _ {y \rightarrow x}} f (y) = f (x)	\lim_{y\rightarrow x}f(y)=f(x)
+RIT_2014_217	v _ {\pm 1, \pm 2 _ {}, \pm 3}	v_{\pm1,\pm2,\pm3}
+RIT_2014_225	d (x, y) + d (y _ {}, z) \geq d (x _ {}, z)	d(x,y)+d(y,z)\geq d(x,z)
+RIT_2014_288	log (\frac {a} {b}) = log (a) - log (b)	\log ( \frac { a } { b } ) = \log ( a ) - \log ( b )
+RIT_2014_301	1 + 1 = 2 \lbrack \frac {1 (1 + 1)} {2} \rbrack ^ {9} = 2	1 + 1 = 2 [ \frac { 1 ( 1 + 1 ) } { 2 } ] ^ { 9 } = 2
+RIT_2014_309	\frac {\sqrt {x}} {2} - \sqrt {3} ABOVE {\sqrt} BELOW {2 \sqrt {x}}	\frac { \sqrt { x } } { 2 } - \frac { \sqrt { 3 } } { 2 \sqrt { x } }
+RIT_2014_51	1, 000 _ {}, 000 _ {}, 000	1,000,000,000
+RIT_2014_58	1 + x + x ^ {2}, x + x ^ {2} _ {}, x ^ {2}	1 + x + x ^ { 2 } , x + x ^ { 2 } , x ^ { 2 }
+form000-equation001	M\ltN	M < N
+formulaire012-equation030	71 + (13 \div 167) = 71.08	7 1 + ( 1 3 / 1 6 7 ) = 7 1 . 0 8
+formulaire021-equation072	x = a_0 + \frac 1 {a_1 + \frac 1 {a_2 + \frac 1 {a_3+\ldots}}}	x = a _ { 0 } + \frac { 1 } { a _ { 1 } + \frac { 1 } { a _ { 2 } + \frac { 1 } { a _ { 3 } } } }

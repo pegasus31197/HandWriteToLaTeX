@@ -1,0 +1,27 @@
+# 模型 C 的 MathWriting 擴充預訓練 mwpt2（實驗；與 model_c_mwpt.yaml 只差資料與 epoch 數）
+# 負責：pegasus31197。之後用 model_c_mwft2.yaml 在 CROHME 上微調，用開發集與 mwft_reg 比較。
+#
+#   python -m scripts.prepare_mathwriting --out data/mathwriting2 --no-png --splits train valid test synthetic --recover-label --exclude-tsv data/crohme_dev/val.tsv data/processed/test.tsv
+#   python -m src.train.train --config configs/model_c_mwpt2.yaml --out runs/c_mwpt2
+#
+# model 區段必須與 model_c.yaml、model_c_mwft2.yaml 完全相同（權重才接得上）。
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 10           # 約 30 萬筆 × 10 ≈ 300 萬筆次（mwpt 約 205 萬）；5070 約 4.4 h
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 2000
+  min_lr_ratio: 0.01
+
+data:
+  root: data/mathwriting2  # 上面 prepare 指令的輸出（只有 train）
+  name: mathwriting2
+  val_root: data/processed # 用 CROHME val 監控遷移效果

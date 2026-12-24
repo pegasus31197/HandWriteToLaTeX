@@ -1,0 +1,20 @@
+# 模型 D 最終版：image_mode resize（其餘與 model_d.yaml 相同）
+# 負責：joe20051119。結果見 docs/model-d-results.md（best：d_crohme_ep16_exp74.43.pt）。
+#
+# 訓練：python -m src.train.train_d --config configs/model_d_resize.yaml --out runs/d_crohme_resize
+model:
+  name: d
+  pretrained: microsoft/trocr-small-handwritten
+  image_mode: resize   # 直接縮放到 384×384（processor 預設）；val 74.43% > pad 70.59%
+
+train:
+  epochs: 20
+  batch_size: 16
+  lr: 5.0e-5
+  weight_decay: 0.01
+  warmup_steps: 500
+  min_lr_ratio: 0.01
+
+data:
+  root: data/processed
+  name: crohme

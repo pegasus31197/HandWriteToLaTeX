@@ -1,0 +1,28 @@
+# 模型 C 的 MathWriting 預訓練（實驗；只用 CROHME 訓練的主結果見 model_c.yaml）
+# 負責：pegasus31197。之後用 model_c_mwft.yaml 在 CROHME 上微調。
+#
+#   python -m scripts.fetch_mathwriting
+#   python -m scripts.prepare_mathwriting
+#   python -m src.train.train --config configs/model_c_mwpt.yaml --out runs/c_mwpt
+#
+# model 區段必須與 model_c.yaml、model_c_mwft.yaml 完全相同（權重才接得上）。
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 20           # 約 10 萬筆 × 20 ≈ 205 萬筆次，比 CROHME 200 epoch（168 萬）略多
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  warmup_steps: 2000
+  min_lr_ratio: 0.01
+
+data:
+  root: data/mathwriting   # scripts.prepare_mathwriting 的輸出（只有 train）
+  name: mathwriting
+  val_root: data/processed # 用 CROHME val 監控遷移效果

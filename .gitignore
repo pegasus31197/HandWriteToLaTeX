@@ -1,0 +1,19 @@
+# 資料與產出（只排除 repo 根目錄，避免誤傷 src/data/）
+/data/
+/runs/
+/results/
+*.pt
+
+# 報告檔
+*.pdf
+*.pptx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# 個人的 Claude Code 記憶（不進 git）
+CLAUDE.local.md

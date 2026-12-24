@@ -1,0 +1,31 @@
+# 模型 C：MathWriting 預訓練後在 CROHME 微調，加上正則化組合（實驗）
+# 負責：pegasus31197。與 model_c_mwft.yaml 只差 train 區段最後四個鍵，用開發集比較兩者：
+#
+#   python -m src.train.train --config configs/model_c_mwft_reg.yaml --out runs/c_mwft_reg
+#   python -m src.train.score_checkpoint --checkpoint runs/c_mwft_reg/last.pt \
+#       --data data/crohme_dev --split val
+#
+# 四個設定各自的效果估計都不到 1 pp（開發集量不出來），所以一起試。
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 100
+  batch_size: 16
+  lr: 1.0e-4
+  warmup_steps: 500
+  min_lr_ratio: 0.01
+  init_from: runs/c_mwpt/last.pt
+  label_smoothing: 0.1
+  weight_decay: 0.05                # 原本 1e-4，在 AdamW 下幾乎沒作用
+  decay_norm_bias_embedding: false  # 調大 weight decay 時，norm、bias、embedding 不做
+  ema_decay: 0.999                  # 約平均最近 1,000 步（約 2 個 epoch）的權重
+
+data:
+  root: data/processed
+  name: crohme-mwpt-reg  # best 檔名：c_crohme-mwpt-reg_ep{N}_exp{val}.pt

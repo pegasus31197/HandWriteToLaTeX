@@ -1,0 +1,31 @@
+# 模型 C：mwpt2 預訓練後在 CROHME 微調（實驗）
+# 負責：pegasus31197。除了 init_from 與 data.name，與 model_c_mwft_reg.yaml 完全相同，
+# 開發集上的差異就只來自預訓練資料：
+#
+#   python -m src.train.train --config configs/model_c_mwft2.yaml --out runs/c_mwft2
+#   python -m src.train.score_checkpoint --checkpoint runs/c_mwft2/<best>.pt \
+#       --data data/crohme_dev --split val
+#
+model:
+  name: c
+  d_model: 256
+  nhead: 8
+  num_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.3
+
+train:
+  epochs: 100
+  batch_size: 16
+  lr: 1.0e-4
+  warmup_steps: 500
+  min_lr_ratio: 0.01
+  init_from: runs/c_mwpt2/last.pt
+  label_smoothing: 0.1
+  weight_decay: 0.05                # 原本 1e-4，在 AdamW 下幾乎沒作用
+  decay_norm_bias_embedding: false  # 調大 weight decay 時，norm、bias、embedding 不做
+  ema_decay: 0.999                  # 約平均最近 1,000 步（約 2 個 epoch）的權重
+
+data:
+  root: data/processed
+  name: crohme-mwpt2-reg  # best 檔名：c_crohme-mwpt2-reg_ep{N}_exp{val}.pt
