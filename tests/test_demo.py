@@ -496,7 +496,7 @@ def test_heatmap_is_reset_and_never_mixes_model_versions(tmp_path, monkeypatch):
     demo = app.build_app(tmp_path)
     fns = list(demo.fns.values())
     heat = next(f for f in fns if f.name == "show_heatmap")
-    run, run_photo = (f for f in fns if len(f.outputs) > 6)
+    run, run_photo = [f for f in fns if len(f.outputs) > 6][:2]
 
     result = run.fn(white_paper(), ".", path.name, 5, False)
     values = dict(zip([o._id for o in run.outputs], result, strict=True))
@@ -506,7 +506,8 @@ def test_heatmap_is_reset_and_never_mixes_model_versions(tmp_path, monkeypatch):
 
     # 上一張還在算時又辨識一次：預設的 "once" 會略過新的這次，永久停在舊熱力圖
     heat_fns = [f for f in fns if f.name == "show_heatmap"]
-    assert [f.trigger_mode for f in heat_fns] == ["always_last"] * 2
+    # 辨識、比較各有手寫與照片，加上切換模型
+    assert [f.trigger_mode for f in heat_fns] == ["always_last"] * 5
 
     last = values[heat.inputs[0]._id]
     assert heat.fn(last) == [b"v1", ["x", "+", "1"], [7, 8], note["seq"]]
@@ -540,7 +541,6 @@ def test_model_without_attention_never_says_it_is_computing(tmp_path, monkeypatc
     path.write_bytes(b"v1")
     model = GRURecognizer(Vocab.from_file(REPO / "vocab.txt"))
     monkeypatch.setattr(app.ModelStore, "get", lambda self, p, *, int8=False: model)
-    monkeypatch.setattr(app, "recognize", lambda *a, **k: ("x + 1", None))
     run = next(f for f in app.build_app(tmp_path).fns.values() if len(f.outputs) > 6)
     note = json.loads(run.fn(white_paper(), ".", path.name, 5, False)[-1])["note"]
     assert note == app.NO_ATTENTION

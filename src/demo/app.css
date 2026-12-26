@@ -1,0 +1,82 @@
+/* Gradio Demo 的版面與比較表；顏色與書寫板（static/display.html）相同，元件的顏色在 theme.py */
+:root {
+  --hw-bg: #0b0e12; --hw-panel: #10151b; --hw-raised: #161d25; --hw-line: #1f2731;
+  --hw-ink: #f3efe6; --hw-muted: #93a0ae; --hw-accent: #f2b544;
+  color-scheme: dark;
+}
+.gradio-container { max-width: none !important; padding: 0 clamp(16px, 2vw, 40px) 8px !important; }
+.gradio-container { overflow: clip !important; }  /* 預設的 hidden 會讓左欄的 sticky 失效 */
+.html-container { padding: 0 !important; }
+.hw-top { display: flex; align-items: baseline; gap: 16px; padding: 0; }
+.hw-top h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--hw-ink); }
+.hw-top p { margin: 0; font-size: 16px; color: var(--hw-muted); }
+
+/* 一頁放得下：左右兩欄都剛好是視窗高度，扣掉標題與留白。
+   --hw-free 是左欄扣掉按鈕、標題等固定高度後，手寫區與熱力圖能分的高度；
+   上限跟著寬度走，視窗很高時不會撐出大片空白 */
+#hw-stage {
+  --hw-free: max(380px, min(100vh - 200px, 42vw));
+  gap: clamp(16px, 1.6vw, 32px); align-items: stretch; min-height: calc(var(--hw-free) + 110px);
+}
+/* 右欄展開後往下捲時，手寫與熱力圖留在畫面上 */
+#hw-left { gap: 10px; position: sticky; top: 8px; align-self: flex-start; }
+#hw-left > * { flex: 0 0 auto; }
+#hw-sketch { height: calc(var(--hw-free) * 0.54) !important; }
+#hw-compare { font-size: 17px; min-height: 44px; }
+#hw-heat-head { align-items: center; }
+#hw-heat-head h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--hw-ink); }
+/* 熱力圖固定總高度：符號換行時縮小影像，不把頁面撐長 */
+#hw-left .hme-heat { height: calc(var(--hw-free) * 0.46); min-height: 0; }
+#hw-left .hme-heat .syms { flex: 0 1 auto; min-height: 32px; overflow-y: auto; }
+#hw-left .hme-heat .sym { flex: 0 0 auto; }
+#hw-left .hme-heat img { flex: 1 1 0; min-height: 80px; height: auto; }
+/* 沒有熱力圖時（還沒辨識、模型 A），說明放在同樣大小的框裡 */
+#hw-left .hme-heat .note:only-child {
+  flex: 1; display: grid; place-items: center; padding: 0 32px;
+  background: var(--hw-panel); border-radius: 6px; font-size: 17px; text-align: center;
+}
+
+/* 右欄：上面是答案，收合的區塊靠底，中間的空位留給較高的公式 */
+#hw-right { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+#hw-right > * { flex: 0 0 auto; }
+#hw-more { gap: 6px; flex-grow: 0 !important; }
+#hw-more > .block { padding: 8px 14px; }
+
+/* 答案：每個模型一列，公式靠左對齊，直著往下看就能找到不同的符號 */
+.cmp { display: flex; flex-direction: column; }
+.cmp-row {
+  min-height: clamp(72px, 11.5vh, 124px); display: grid; align-items: center; column-gap: 16px;
+  grid-template-columns: 124px minmax(0, 1fr) auto; padding: 6px 14px;
+  border-bottom: 1px solid var(--hw-line); border-radius: 0;
+}
+.cmp-row:first-child { border-top: 1px solid var(--hw-line); }
+.cmp-row.is-active { background: var(--hw-raised); }
+.cmp-who b { display: block; font-size: 22px; line-height: 1.1; font-weight: 700; color: var(--hw-ink); }
+.cmp-who span { font-size: 13px; color: var(--hw-muted); }
+.cmp-tex { font-size: clamp(24px, 3.4vh, 34px); overflow-x: auto; overflow-y: hidden; padding: 2px 0; color: var(--hw-ink); }
+.is-medium .cmp-tex, .is-tall .cmp-tex { font-size: clamp(18px, 2.8vh, 28px); }
+.is-long .cmp-tex { font-size: clamp(16px, 2.1vh, 21px); }
+.is-long.is-tall .cmp-tex { font-size: clamp(14px, 1.9vh, 20px); }
+.cmp-tex .katex { font-size: 1em !important; }
+.cmp-tex .katex-display { margin: 0; text-align: left; }
+.cmp-tex .katex-display > .katex { text-align: left; }
+.cmp-ans code {
+  display: block; margin-top: 3px; padding: 0; border: 0; background: none;
+  font-size: 13px; line-height: 1.35; color: var(--hw-muted); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.cmp-ans mark { color: var(--hw-accent); background: none; font-weight: 700; }
+.cmp-ans del { color: var(--hw-accent); opacity: 0.65; }
+.cmp-meta { text-align: right; font-size: 14px; color: var(--hw-muted); font-variant-numeric: tabular-nums; }
+.cmp .cmp-meta span { color: var(--hw-muted); }
+.cmp-meta em { display: block; font-style: normal; color: var(--hw-accent); }
+.cmp-line { width: 56%; border-bottom: 1px dashed #344050; }
+.cmp .cmp-skip { margin: 0; color: var(--hw-muted); font-size: 15px; }
+.cmp .cmp-skip code { display: inline; margin: 0; }
+.cmp .cmp-sum { margin: 8px 14px 0; min-height: 21px; font-size: 14px; color: var(--hw-muted); }
+.cmp-key { color: var(--hw-accent); }
+@media (max-width: 1100px) { .cmp-row { grid-template-columns: 96px minmax(0, 1fr) auto; } }
+/* 小筆電的視窗：再省一點留白，有分數的算式也放得下 */
+@media (max-height: 700px) {
+  .cmp-row { padding: 2px 14px; }
+  #hw-more > .block { padding: 5px 14px; }
+}

@@ -1,4 +1,6 @@
-"""Demo 的「並排比較」：同一張輸入交給多個模型，列出各自的 LaTeX、渲染與推論時間。
+"""Demo 的「並排比較」：同一張輸入交給多個模型，列出各自的 LaTeX 與推論時間。
+
+畫面（每個模型一列、標出不同的符號）在 ``compare_view.py``。
 
 缺 checkpoint、模型還沒註冊（分支未合進 main）、缺套件、檔案格式不對時不讓整個 Demo 出錯，
 而是在該模型那一列寫出略過的原因，其他模型照常比較。
@@ -25,10 +27,10 @@ __all__ = [
     "MAX_COMPARE",
     "MODEL_LETTERS",
     "CompareRow",
+    "best_model",
     "coverage",
     "default_selection",
     "explain_error",
-    "format_rows",
     "model_letter",
     "run_compare",
 ]
@@ -36,7 +38,7 @@ __all__ = [
 MODEL_LETTERS = ("a", "b", "c", "d")
 MAX_COMPARE = 4  # 一次最多比較幾個模型；ModelStore 的容量設成一樣，避免比較時反覆重新載入
 # 與 src/demo/models.py 的 _BEST 相同的檔名格式：{model}_{data}_ep{N}_exp{val}.pt
-_BEST = re.compile(r"^(?P<model>[a-z])_[\w-]+?_ep\d+_exp\d+(?:\.\d+)?$")
+_BEST = re.compile(r"^(?P<model>[a-z])_[\w-]+?_ep\d+_exp(?P<exp>\d+(?:\.\d+)?)$")
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,16 @@ def default_selection(index: dict[str, ModelEntry]) -> list[str]:
         if letter in MODEL_LETTERS and letter not in picked:
             picked[letter] = key
     return [picked[k] for k in MODEL_LETTERS if k in picked][:MAX_COMPARE]
+
+
+def best_model(index: dict[str, ModelEntry]) -> str | None:
+    """val ExpRate 最高的模型；都不是標準檔名時取第一個。"""
+
+    def val(key: str) -> float:
+        m = _BEST.match(Path(key).stem)
+        return float(m["exp"]) if m else -1.0
+
+    return max(index, key=val, default=None)
 
 
 def coverage(index: dict[str, ModelEntry]) -> str:
@@ -131,36 +143,3 @@ def run_compare(
         latex = normalize(pred)
         rows.append(CompareRow(key, entry.label, latex, 1000 * (t1 - t0), 1000 * (t2 - t1)))
     return rows
-
-
-def _short_name(row: CompareRow) -> str:
-    letter = model_letter(row.key)
-    return letter.upper() if letter else Path(row.key).name
-
-
-def format_rows(rows: list[CompareRow], *, beam_size: int, device: str) -> str:
-    """比較結果 → Markdown（數學式用 ``$$…$$``，交給 gr.Markdown 的 KaTeX 渲染）。"""
-    if not rows:
-        return "沒有選任何模型。"
-    blocks = []
-    seen: dict[str, str] = {}  # latex → 第一個輸出它的模型
-    for row in rows:
-        head = f"**{row.label}**"
-        if row.error:
-            blocks.append(f"{head}\n\n⚠️ 略過：{row.error}")
-            continue
-        load = f"，載入 {row.load_ms / 1000:.1f} s" if row.load_ms >= 50 else ""
-        same = seen.get(row.latex)
-        note = f"，與 {same} 相同" if same and row.latex else ""
-        seen.setdefault(row.latex, _short_name(row))
-        timing = f"辨識 {row.infer_ms:.0f} ms{load}{note}"
-        if not row.latex:
-            blocks.append(f"{head}　{timing}\n\n（模型沒有輸出任何 token）")
-            continue
-        blocks.append(f"{head}　{timing}\n\n$${row.latex}$$\n\n`{row.latex}`")
-    ok = [r for r in rows if not r.error]
-    distinct = len({r.latex for r in ok})
-    summary = f"{len(ok)} / {len(rows)} 個模型完成（{device}，beam {beam_size}）"
-    if len(ok) > 1:
-        summary += "，輸出全部相同" if distinct == 1 else f"，共 {distinct} 種不同的輸出"
-    return "\n\n---\n\n".join([summary, *blocks])

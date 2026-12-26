@@ -1,19 +1,28 @@
 """Demo 的並排比較（src/demo/compare.py）與 app 上的比較流程。"""
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
 import pytest
 
+from src.data.normalize import normalize, tokenize
 from src.demo.compare import (
     MAX_COMPARE,
     CompareRow,
+    best_model,
     coverage,
     default_selection,
     explain_error,
-    format_rows,
     model_letter,
     run_compare,
+)
+from src.demo.compare_view import (
+    compare_view,
+    highlight,
+    mark_differences,
+    short_names,
+    waiting_view,
 )
 
 
@@ -128,22 +137,107 @@ def test_run_compare_skips_broken_models_and_keeps_others():
     assert all(int8 for _, int8 in store.calls)
 
 
-def test_format_rows():
+def test_best_model_is_the_highest_val_not_the_first():
+    names = ["a_x_ep1_exp61.99.pt", "c_x-pt_ep35_exp81.90.pt", "d_x_ep1_exp74.43.pt", "last.pt"]
+    assert best_model(make_index(names)) == "c_x-pt_ep35_exp81.90.pt"
+    assert best_model(make_index(["last.pt"])) == "last.pt"
+    assert best_model({}) is None
+
+
+def marks(*answers: str) -> list[str]:
+    """每個答案裡被標出的 token：+ 是寫法不同，- 是少掉的。"""
+    sign = {"extra": "+", "missing": "-"}
+    diffs = mark_differences([tokenize(a) for a in answers])
+    for diff, answer in zip(diffs, answers, strict=True):  # 去掉 missing 就是原本的答案
+        assert [t for kind, t in diff if kind != "missing"] == tokenize(answer)
+    return ["".join(sign[k] + t for k, t in d if k != "same") for d in diffs]
+
+
+def test_mark_differences_votes_symbol_by_symbol():
+    assert marks("x+1", "x+1", "x+7", "x+1") == ["", "", "+7-1", ""]
+    # 四個答案都不一樣，仍然能標出 D 的 b；最後一個符號沒有多數，不標
+    assert marks("x+6=5", "x+6=c", "x+6=C", "x+b=0") == ["", "", "", "+b-6"]
+    assert marks("x+1", "x+1", "x") == ["", "", "-+-1"]
+    assert marks("x", "x", "x+1") == ["", "", "+++1"]
+    # 2 比 2、或只有兩個模型：沒有超過一半，不能說誰和多數不同
+    assert marks("a", "a", "b", "b") == ["", "", "", ""]
+    assert marks("a", "b") == ["", ""]
+    assert marks("a") == [""]
+    assert mark_differences([]) == []
+
+
+def test_highlight_keeps_latex_valid():
+    colored = highlight(
+        [("extra", "\\frac"), ("same", "{"), ("extra", "7"), ("same", "}"), ("same", "{"),
+         ("missing", "2"), ("extra", "\\sum"), ("same", "_"), ("same", "{"), ("same", "i"),
+         ("same", "}"), ("same", "}")]
+    )  # fmt: skip
+    # 結構符號不上色；\sum 用 \mathop 包住，上下標才會留在正上、正下方
+    assert colored == (
+        "\\frac { \\textcolor{#f2b544}{7} } { \\mathop{\\textcolor{#f2b544}{\\sum}} _ { i } }"
+    )
+    normalize(colored, strict=True)
+
+
+def test_compare_view():
     rows = [
-        CompareRow("a_x_ep1_exp1.00.pt", "A：GRU", error="模型 A 還沒在 registry 註冊"),
-        CompareRow("b_x_ep1_exp1.00.pt", "B：GRU + attention", "x^{2}", 2000, 120),
-        CompareRow("c_x_ep1_exp1.00.pt", "C：Transformer", "x^{2}", 10, 80),
-        CompareRow("d_x_ep1_exp1.00.pt", "D：TrOCR", "", 0, 300),
+        CompareRow("a_x_ep1_exp1.00.pt", "A：GRU", "x^{7}<y", 0, 120),
+        CompareRow("b_x_ep1_exp1.00.pt", "B：GRU + attention", "x^{2}<y", 0, 80),
+        CompareRow("c_x_ep1_exp1.00.pt", "C：Transformer", "x^{2}<y", 0, 90),
+        CompareRow("d_x_ep1_exp1.00.pt", "D：TrOCR", error="缺少套件 <x>"),
     ]
-    md = format_rows(rows, beam_size=1, device="cpu")
-    assert md.startswith("3 / 4 個模型完成（cpu，beam 1），共 2 種不同的輸出")
-    assert "⚠️ 略過：模型 A 還沒在 registry 註冊" in md
-    assert "辨識 120 ms，載入 2.0 s\n\n$$x^{2}$$\n\n`x^{2}`" in md
-    assert "辨識 80 ms，與 B 相同" in md  # 載入時間 < 50 ms 不顯示
-    assert "沒有輸出任何 token" in md
-    assert format_rows([], beam_size=1, device="cpu") == "沒有選任何模型。"
-    same = format_rows(rows[1:3], beam_size=5, device="cuda")
-    assert same.startswith("2 / 2 個模型完成（cuda，beam 5），輸出全部相同")
+    view = compare_view(rows, active="b_x_ep1_exp1.00.pt")
+    a, b, c, d = view.split('<div class="cmp-row ')[1:]
+    assert "與多數不同" in a and "<mark>7</mark><del>2</del>" in a and "120 ms" in a
+    assert "$$x^{2}&lt;y$$" in b and b.startswith("is-active") and "與多數不同" not in b
+    assert not c.startswith("is-active")
+    assert "略過：缺少套件 &lt;x&gt;" in d
+    assert "是與多數模型不同的符號" in view and "\n\n" not in view  # 空行會結束 HTML 區塊
+
+    assert "2 個模型的答案都相同" in compare_view(rows[1:3])
+    assert "沒有哪一種寫法占多數" in compare_view(rows[:2])
+    empty = compare_view([CompareRow("a_x_ep1_exp1.00.pt", "A")])
+    assert "沒有輸出任何符號" in empty
+    silent = [rows[1], CompareRow("a_x_ep1_exp1.00.pt", "A"), rows[2]]
+    assert "2 個模型的答案都相同，另外 1 個沒有輸出" in compare_view(silent)
+    missing = explain_error(ModuleNotFoundError("x", name="transformers"), "d_x.pt")
+    skipped = compare_view([CompareRow("d_x_ep1_exp1.00.pt", "D", error=missing)])
+    assert "缺少套件 <code>transformers</code>" in skipped and "`" not in skipped
+    broken = compare_view([CompareRow("a_x_ep1_exp1.00.pt", "A", "\\frac{1}")])
+    assert "$$" not in broken and "\\frac{1}" in broken  # 不完整的 LaTeX 只顯示原始碼
+
+
+def test_font_size_follows_the_longest_and_tallest_answer():
+    def size(*answers: str) -> str:
+        rows = [
+            CompareRow(f"{k}_x_ep1_exp1.00.pt", k, a) for k, a in zip("abcd", answers, strict=False)
+        ]
+        return compare_view(rows).split('<div class="cmp ', 1)[1].split('"', 1)[0].strip()
+
+    assert size("x+1", "x") == ""
+    assert size("x+1", "x+1+2+3+4+5+6+7") == "is-medium"  # 每列同字級，由最長的決定
+    assert size("x+1", "\\frac{1}{2}") == "is-tall"  # 分數、總和會讓整列變高
+    assert size("x+" * 14 + "x", "\\sum_{i}i") == "is-long is-tall"
+
+
+def test_waiting_view_fills_in_order():
+    keys = ["a_x_ep1_exp1.00.pt", "b_x_ep1_exp1.00.pt"]
+    assert waiting_view(keys).count("is-waiting") == 2
+    half = waiting_view(keys, [CompareRow(keys[0], "A", "x")], busy=True)
+    assert half.count("is-waiting") == 1 and half.index("$$x$$") < half.index("is-waiting")
+    assert "辨識中" in half
+    assert "找不到模型" in waiting_view([])
+
+
+def test_short_names_tell_two_checkpoints_apart():
+    keys = ["b_crohme_ep1_exp1.00.pt", "x/c_crohme-pt_ep1_exp2.00.pt", "c_crohme_ep1_exp1.00.pt"]
+    assert list(short_names(keys).values()) == ["B", "C1", "C2"]
+    view = waiting_view(keys)
+    assert "Transformer crohme-pt ep1<" in view and "Transformer crohme ep1<" in view
+    # 訓練方式相同時靠 epoch 分辨；不照規格命名時直接顯示檔名
+    view = waiting_view(["c_crohme-pt_ep35_exp1.00.pt", "c_mwft_ep38_exp1.00.pt"])
+    assert "crohme-pt ep35<" in view and "mwft ep38<" in view
+    assert ">c_old<" in waiting_view(["c_old.pt", "c_crohme_ep1_exp1.00.pt"])
 
 
 def test_compare_with_real_checkpoints(tmp_path):
@@ -183,12 +277,77 @@ def test_compare_with_real_checkpoints(tmp_path):
         assert "註冊" in by_key["a_crohme_ep1_exp1.00.pt"].error
 
 
-def test_app_compare_flow(tmp_path):
+def test_app_compare_flow(tmp_path, monkeypatch):
     pytest.importorskip("gradio")
     from src.demo import app
+    from tests.test_demo import white_paper
 
-    demo = app.build_app(tmp_path)  # 空的模型資料夾也要能建起來（比較清單是空的）
-    assert demo is not None
+    assert app.build_app(tmp_path) is not None  # 空的模型資料夾也要能建起來（比較清單是空的）
+
+    names = {k: f"{k}_crohme_ep1_exp1.00.pt" for k in "abcd"}
+    for name in names.values():
+        (tmp_path / name).write_bytes(b"x")
+    answers = {"a": "x + 7", "b": "x + 1", "c": "x + 1"}
+
+    def get(self, path, *, int8=False):
+        if path.name == names["d"]:
+            raise RuntimeError("壞掉的模型")
+        return path.name[0]
+
+    monkeypatch.setattr(app.ModelStore, "get", get)
+    monkeypatch.setattr(app, "has_attention", lambda model: model != "a")
+    monkeypatch.setattr(
+        app, "recognize_beams", lambda model, *a, **k: [app.Candidate(answers[model], 0.9)]
+    )
+    fns = list(app.build_app(tmp_path).fns.values())
+    compare = next(f for f in fns if f.name == "compare_sketch")
+    show = next(f for f in fns if f.name == "show")
+    at = {name: i for i, name in enumerate(["pre", "editor", "latex"])}
+
+    # 勾選順序顛倒，結果仍然照 A → D 一個一個出現
+    steps = list(compare.fn(white_paper(), ".", [names[k] for k in "dcba"], 5, False))
+    assert len(steps) == 1 + 4 + 1
+    tables = [next(v for v in s if isinstance(v, str) and 'class="cmp ' in v) for s in steps]
+    assert [t.count("is-waiting") for t in tables] == [4, 3, 2, 1, 0, 0]
+    # 新的一輪開始就清掉上一張的熱力圖，之後不再動它，直到全部做完
+    assert json.loads(steps[0][-1]) == json.loads(steps[0][-1]) | {"note": "辨識中…", "items": []}
+    assert not any(isinstance(s[-1], str) for s in steps[1:-1])
+    # 辨識期間不能切回上一張的結果，做完才能選
+    locks = [
+        [v["interactive"] for v in s if isinstance(v, dict) and "interactive" in v] for s in steps
+    ]
+    assert locks == [[False], [], [], [], [], [True]]
+    done = tables[-1]
+    assert done.index("<b>A</b>") < done.index("<b>B</b>") < done.index("<b>D</b>")
+    assert "壞掉的模型" in done and "<mark>7</mark>" in done
+    # 先看第一個有熱力圖的 B；壞掉的 D 不能選
+    assert steps[-1][at["latex"]] == "x+1"
+    session = next(v for v in steps[-1] if isinstance(v, app.Session))
+    assert list(session.answers) == [names[k] for k in "abc"]
+
+    # 切到 A：整個畫面一起換，不用重新辨識
+    monkeypatch.setattr(app, "recognize_beams", None)
+    picked = show.fn(session, names["a"])
+    assert picked[at["latex"] - 1] == "x+7"
+    assert json.loads(picked[-1])["note"] == app.NO_ATTENTION
+
+
+def test_single_model_file_removed_after_scan(tmp_path, monkeypatch):
+    gr = pytest.importorskip("gradio")
+    from src.demo import app
+    from tests.test_demo import white_paper
+
+    path = tmp_path / "c_crohme_ep1_exp1.00.pt"
+    path.write_bytes(b"x")
+
+    def gone(self, path):
+        raise FileNotFoundError(path)
+
+    monkeypatch.setattr(app.ModelStore, "version", gone)
+    fns = list(app.build_app(tmp_path).fns.values())
+    run = next(f for f in fns if len(f.outputs) > 6)
+    with pytest.raises(gr.Error, match="重新掃描"):
+        run.fn(white_paper(), ".", path.name, 5, False)
 
 
 def test_sympy_worker_times_out_without_blocking():

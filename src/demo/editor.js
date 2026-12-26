@@ -1,8 +1,8 @@
 // 符號方塊編輯器（gr.HTML 的 js_on_load；負責：joe20051119）
 //
 // props.value：JSON 字串 {"tokens": [...], "origin": "model" | "edit" | "text", "seq": n}
-// props.palette：JSON 字串 [{"group", "items": [{"label", "tokens", "title"}]}]
-// props.labels：JSON 字串 {token: 顯示文字}
+// PALETTE、LABELS：app.py 寫在這個檔案前面的常數，
+//   [{"group", "items": [{"label", "tokens", "title"}]}] 與 {token: 顯示文字}
 //
 // 操作（滑鼠拖曳，或「先點選、再點目標」給觸控螢幕用）：
 //   元件庫 → 方塊：替換        元件庫 → 方塊之間的縫：插入
@@ -13,8 +13,8 @@
 const parse = (s, fallback) => {
   try { return JSON.parse(s); } catch (e) { return fallback; }
 };
-const palette = parse(props.palette, []);
-const labels = parse(props.labels, {});
+const palette = PALETTE;
+const labels = LABELS;
 const label = (t) => labels[t] ?? t;
 
 let state = { tokens: [], original: [], history: [], future: [], armed: null, selected: null };
