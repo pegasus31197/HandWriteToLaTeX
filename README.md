@@ -25,12 +25,26 @@ CROHME 2014 test 986 筆、beam 5。推論時間在 i5-10210U（batch 1、4 thre
 
 ## 分工
 
-| 模型 | 負責 |
-|---|---|
-| A | [billy0621](https://github.com/billy0621) |
-| B | [Loui-14](https://github.com/Loui-14) |
-| C、資料管線、encoder、訓練框架 | [pegasus31197](https://github.com/pegasus31197) |
-| D、Gradio Demo | [joe20051119](https://github.com/joe20051119) |
+| 組員 | 項目 | 內容 |
+|---|---|---|
+| [billy0621](https://github.com/billy0621) | **模型 A** | GRU decoder（無 attention）的實作與測試；只用 CROHME、預訓練 + 微調兩組訓練 |
+| | 結果分析 | test 與開發集評分、McNemar 檢定、錯誤分析 |
+| | Code review | attention 熱力圖、推論時間量測 |
+| | PR 合併 | 合併 14 個 PR（資料管線、共用框架、模型 D、Gradio Demo 等） |
+| [Loui-14](https://github.com/Loui-14) | **模型 B** | GRU + coverage attention 的實作與測試；兩組訓練與結果分析；attention 熱力圖輸出工具 |
+| | 評估流程修正 | 統一驗證集路徑、保留可評分樣本、指標的輸入檢查 |
+| | Demo 與書寫板修正 | 取消過期的辨識、限制模型存取範圍、方程式解集與雙階乘 |
+| | 模型 C、D 修正 | D 的續訓重現與計時方式、C 的資料重疊分析 |
+| | Code review | 模型 B 解碼加速、attention 熱力圖、書寫板、並排比較 |
+| [pegasus31197](https://github.com/pegasus31197) | **模型 C** | Transformer decoder 的實作與測試；兩組訓練、額外的預訓練實驗與結果分析 |
+| | 專案架構 | 規格、LaTeX 正規化與 tokenizer、評估指標 |
+| | 資料管線 | CROHME 標註清理與渲染、資料增強、vocab、MathWriting 預訓練資料 |
+| | A–C 共用元件 | DenseNet encoder、訓練框架、beam search、評分與計時工具 |
+| | Demo | 雙螢幕書寫板、attention 熱力圖、A–D 並排比較、介面設計 |
+| | 量測與整合 | A–D 在 i5-10210U 的推論時間、模型 B 解碼加速、分支整合與公開版整理 |
+| [joe20051119](https://github.com/joe20051119) | **模型 D** | TrOCR 微調與評分；pad／resize 兩種影像縮放比較、int8 量化、結果分析 |
+| | Gradio Demo | 手寫與照片辨識、照片前處理、拖曳修正符號、SymPy 計算 |
+| | Code review | attention 熱力圖、模型下載說明、並排比較 |
 
 ## 模型權重
 
