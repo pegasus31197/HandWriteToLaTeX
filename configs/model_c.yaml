@@ -12,7 +12,7 @@ model:
   dropout: 0.3
 
 train:
-  epochs: 200          # A–C 一律 200 個 epoch（CLAUDE.md「訓練」）
+  epochs: 200          # A–C 一律 200 個 epoch（SPEC.md「訓練」）
   batch_size: 16       # 待 5070 上量完 encoder 顯存後統一
   lr: 3.0e-4
   weight_decay: 1.0e-4

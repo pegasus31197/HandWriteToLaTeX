@@ -1,4 +1,4 @@
-"""Demo 的輸入前處理：所有 Demo 輸入都經過這裡，與訓練一致（CLAUDE.md「Demo」）。
+"""Demo 的輸入前處理：所有 Demo 輸入都經過這裡，與訓練一致（SPEC.md「Demo」）。
 
 兩種輸入：
 

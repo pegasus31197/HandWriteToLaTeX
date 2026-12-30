@@ -1,4 +1,4 @@
-# CLAUDE.md — 手寫數學式辨識（Handwritten Math → LaTeX）
+# 規格書 — 手寫數學式辨識（Handwritten Math → LaTeX）
 
 NCUE 深度學習期末專題，4 人。
 里程碑：12/10 資料管線凍結、12/24 模型訓練完成、12/31 報告 + Demo。

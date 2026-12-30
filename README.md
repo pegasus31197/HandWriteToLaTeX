@@ -3,7 +3,7 @@
 手寫數學式辨識（Handwritten Math → LaTeX）：把手寫算式轉成 LaTeX。NCUE 深度學習期末專題。
 
 在 CROHME 2014 上比較四種模型，附 Gradio Demo（手寫、照片、並排比較、attention 熱力圖）與書寫板 Demo。
-完整規格見 [CLAUDE.md](CLAUDE.md)。
+完整規格見 [SPEC.md](SPEC.md)。
 
 ## 結果
 
@@ -166,7 +166,7 @@ python -m src.train.score_checkpoint --checkpoint runs/c_crohme/last.pt --data d
 python -m scripts.fetch_mathwriting
 ```
 
-轉成與 CROHME 相同格式的 `data/mathwriting/`（照 CLAUDE.md 的兩步過濾，保留 102,349 筆；4 核心約 4 分鐘）：
+轉成與 CROHME 相同格式的 `data/mathwriting/`（照 SPEC.md 的兩步過濾，保留 102,349 筆；4 核心約 4 分鐘）：
 
 ```bash
 python -m scripts.prepare_mathwriting

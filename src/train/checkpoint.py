@@ -4,7 +4,7 @@
 
 - ``last.pt``：每個 epoch 結束覆寫，用來續訓。含 model、optimizer、scheduler、GradScaler、
   已完成的 epoch 數、step、目前最佳結果、RNG 狀態、config。
-- 最佳模型 ``{model}_{data}_ep{N}_exp{val}.pt``（CLAUDE.md「訓練」的命名）：只含 ``model``
+- 最佳模型 ``{model}_{data}_ep{N}_exp{val}.pt``（SPEC.md「訓練」的命名）：只含 ``model``
   （state_dict）、``config``、``epoch``、``val``（val 指標）。Demo 與評估只需要這個檔。
 
 寫入時先寫暫存檔再改名，Colab 在寫到一半時斷線也不會留下壞掉的 checkpoint。

@@ -1,13 +1,13 @@
 # 模型 C（DenseNet-B + Transformer decoder）結果整理
 
 最後更新：2026-12-24。負責：pegasus31197。
-規格以 `CLAUDE.md` 為準；本檔只整理實驗、結果與決策，供審查。
+規格以 `SPEC.md` 為準；本檔只整理實驗、結果與決策，供審查。
 
 ## 1. 結論
 
 - **最終版 C：`c_crohme-pt_ep35_exp81.90.pt`（乾淨版預訓練 + 微調，ep35）+ beam 5。**
   CROHME 2014 test：ExpRate **64.81%**、≤1 77.18%、≤2 85.70%、SER 8.52%；
-  i5-10210U 平均推論 **341.3 ms**。`CLAUDE.md`「評估」的四個目標全部達成。
+  i5-10210U 平均推論 **341.3 ms**。`SPEC.md`「評估」的四個目標全部達成。
 - 預訓練 + 微調對只用 CROHME 的 baseline：test +22.21 pp（42.60% → 64.81%，beam 5，McNemar p = 4.2e-41），
   開發集 +21.82 pp（最終版 beam 5 對 baseline greedy；baseline 在開發集沒跑 beam）；11 token 以上的式子進步最多（+24～30 pp）。
 - beam 5 對 greedy：最終版 +1.02 pp（test）、+0.85 pp（開發集，p = 0.0012）；對 baseline 沒有幫助（test −0.10 pp）。
@@ -21,7 +21,7 @@
 - 指標一律用凍結的 `src/eval/metrics.py`（normalize → tokenize → 比較）。
 - **用來比較設定的是開發集**：CROHME 2016 test（1,147）+ 2019 test（1,199）= 2,346 筆，
   ExpRate 95% 信賴區間約 ±2 pp；標註出現在 CROHME train 的只有 21 筆（0.9%）。
-  見 `CLAUDE.md`「資料」的開發集段落。兩個模型的差異一律用逐筆 McNemar 精確檢定（`scripts/seen_overlap.py`）。
+  見 `SPEC.md`「資料」的開發集段落。兩個模型的差異一律用逐筆 McNemar 精確檢定（`scripts/seen_overlap.py`）。
 - **CROHME val（442 筆）只拿來挑 best epoch，不拿來比較設定**：約 45% 的標註在 train 出現過，
   baseline 的 val 76.47% 對上開發集 42.63%，高估 34 pp。表中另列 `unseen`（val 中標註沒出現在
   train 的 245 筆，±6 pp）。
@@ -45,7 +45,7 @@
 | 資料增強 | A–C 共用（rotation ±3°、scale 0.9–1.1、shear ±0.1、筆畫 2–4 px），線上即時渲染 |
 | 硬體 | RTX 5070（12 GB），batch 16 |
 
-主表用的兩組（`CLAUDE.md`「訓練」的公平比較預算）：
+主表用的兩組（`SPEC.md`「訓練」的公平比較預算）：
 
 | 設定檔 | 內容 | 資料 | epoch | lr |
 |---|---|---|---|---|
@@ -236,7 +236,7 @@ print(format_report(seen_report(a, b, old_only)))
 | 12/9 | batch 16 | 5070 上 batch ≥32 會用到 Windows 共用記憶體，每步 1.4–8.8 s |
 | 12/10 | 用開發集比較設定 | val 高估 34 pp；開發集 ±2 pp、與 test 分數接近 |
 | 12/10 | 使用 MathWriting 預訓練（不用 synthetic） | baseline 式子種類太少 |
-| 12/13 | A–C 只用 CROHME 的訓練預算一律 200 epoch（組內決定，見 `CLAUDE.md`「訓練」） | 相同 epoch 數；baseline best ep171、ep200 同分 |
+| 12/13 | A–C 只用 CROHME 的訓練預算一律 200 epoch（組內決定，見 `SPEC.md`「訓練」） | 相同 epoch 數；baseline best ep171、ep200 同分 |
 | 12/14 | mwpt2 不擴充 vocab（∂、∇ 之後再議） | 開發集與 test 沒有 ∂、∇，不影響分數；擴 vocab 要組內同意 |
 | 12/15 | beam search 停止條件改成 HF `early_stopping=False`，beam 數字全部重跑 | 舊版會在更好的長序列走完前停止 |
 | 12/15 | A–C 第 2 組統一用乾淨版 MathWriting + 同一套微調（組內決定） | 舊版預訓練資料含開發集／test 的式子 |
@@ -245,7 +245,7 @@ print(format_report(seen_report(a, b, old_only)))
 ## 7. 待辦
 
 1. ~~Demo 改用最終版 checkpoint~~（已用最終版 ep35、beam 5 實測手寫輸入，辨識正確）。
-2. （選擇性）mwft2 短式子退步的原因：`--recover-label` 帶回衝突寫法的影響。改規則會動到 `CLAUDE.md`「資料」【凍結】，需先組內確認。
+2. （選擇性）mwft2 短式子退步的原因：`--recover-label` 帶回衝突寫法的影響。改規則會動到 `SPEC.md`「資料」【凍結】，需先組內確認。
 
 ## 8. 審查重點
 
@@ -253,9 +253,9 @@ print(format_report(seen_report(a, b, old_only)))
 |---|---|---|
 | beam search | `src/models/beam_search.py`、`tests/test_beam_search.py` | 停止條件與 HF 參考實作一致（隨機模型比對）；`beam_size=1` 與 greedy 一致；`max_len` 含 `<eos>` |
 | 評分 | `src/train/score_checkpoint.py` | 有 EMA 時用 EMA 權重；unseen 的參考 train.tsv；test 不剔除（986） |
-| 推論時間 | `src/train/time_inference.py` | 是否照 `CLAUDE.md`「評估」的規格；只計 `generate()` |
+| 推論時間 | `src/train/time_inference.py` | 是否照 `SPEC.md`「評估」的規格；只計 `generate()` |
 | 逐筆比較 | `scripts/seen_overlap.py`、`scripts/analyze_errors.py` | 對齊的操作數 = 凍結的 edit distance；McNemar 精確檢定；看過／沒看過的分組 |
-| 預訓練資料 | `scripts/prepare_mathwriting.py`、`CLAUDE.md`「資料」 | `--exclude-tsv` 是否擋住開發集與 test 的式子；預設行為不變 |
+| 預訓練資料 | `scripts/prepare_mathwriting.py`、`SPEC.md`「資料」 | `--exclude-tsv` 是否擋住開發集與 test 的式子；預設行為不變 |
 | 結論 | 本檔第 4、5 節 | 數字與第 2 節的評估方式是否支持第 1 節的結論；有沒有拿 test 調參 |
 
 測試：`ruff format . && ruff check . && pytest`（406 passed）。

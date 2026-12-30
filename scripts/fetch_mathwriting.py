@@ -1,4 +1,4 @@
-"""下載 MathWriting 官方資料集（CC BY-NC-SA 4.0；CLAUDE.md「資料」的輔助資料）。
+"""下載 MathWriting 官方資料集（CC BY-NC-SA 4.0；SPEC.md「資料」的輔助資料）。
 
     python -m scripts.fetch_mathwriting   # → data/raw/mathwriting/mathwriting-2024.tgz（2.9 GB）
 

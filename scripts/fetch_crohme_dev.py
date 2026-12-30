@@ -1,4 +1,4 @@
-"""下載開發集的原始 InkML：CROHME 2016 test 與 2019 test（CLAUDE.md「資料」）。
+"""下載開發集的原始 InkML：CROHME 2016 test 與 2019 test（SPEC.md「資料」）。
 
 開發集只用來比較設定（超參數、訓練方式），不進訓練。CROHME 2014 的 val 有 45% 的標註在 train
 出現過，而且只有 442 筆；這兩份是新的書寫者、新的式子（標註出現在 CROHME 2014 train 的只有

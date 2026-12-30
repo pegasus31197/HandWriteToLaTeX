@@ -1,4 +1,4 @@
-"""把原始 CROHME 2014 InkML 轉成 ``data/processed/``（CLAUDE.md「資料」）。
+"""把原始 CROHME 2014 InkML 轉成 ``data/processed/``（SPEC.md「資料」）。
 
 用法（在 repo 根目錄執行；每個參數可給多個資料夾，會遞迴尋找 *.inkml）：
 

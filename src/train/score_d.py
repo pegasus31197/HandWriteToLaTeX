@@ -3,7 +3,7 @@
     # 評分：輸出 id\\tref\\tpred 的 tsv（與 score_checkpoint 同格式），指標用凍結的 metrics
     python -m src.train.score_d --checkpoint runs/d_crohme/d_crohme_ep12_exp20.36.pt --beam 5
 
-    # 推論時間（CLAUDE.md「評估」：batch=1、beam=5、4 threads、先 warm-up 10 筆、只計 generate）
+    # 推論時間（SPEC.md「評估」：batch=1、beam=5、4 threads、先 warm-up 10 筆、只計 generate）
     python -m src.train.score_d --checkpoint <pt> --time --device cpu
     python -m src.train.score_d --pretrained --time --limit 50   # 還沒訓練時先用預訓練權重量
 

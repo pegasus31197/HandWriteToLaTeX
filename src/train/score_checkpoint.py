@@ -5,7 +5,7 @@
 
 - 讀 best 檔（或 ``last.pt``）裡的 ``model`` 與 ``config``，用 ``src/train/registry.py`` 建模型；
   ``last.pt`` 有 ``ema`` 時改用 EMA 權重（與訓練時的 val、best 檔一致）。
-- 預設 ``--split test``：test 一律不剔除，分母 986（CLAUDE.md「評估」）。
+- 預設 ``--split test``：test 一律不剔除，分母 986（SPEC.md「評估」）。
 - 開發集（CROHME 2016 + 2019 test，``scripts/prepare_crohme_dev.py``）：
   ``--data data/crohme_dev --split val``。
 - 指標一律由 ``src/eval/metrics.py`` 計算；另依標註長度分組列出 ExpRate，方便寫報告。

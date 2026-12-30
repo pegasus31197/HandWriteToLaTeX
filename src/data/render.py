@@ -1,6 +1,6 @@
 """筆跡 → 灰階影像，以及在 ink 層做的資料增強。
 
-規則（CLAUDE.md「資料」）：
+規則（SPEC.md「資料」）：
 
 - 黑底白字：背景 0，筆畫 255；以 4 倍超取樣後縮小做反鋸齒，邊緣是灰階。
 - 固定高度：筆跡內容等比例縮放到高 ``TARGET_HEIGHT`` = 100 px；
@@ -43,7 +43,7 @@ PADDING = 8
 STROKE_WIDTH = 3.0
 _SUPERSAMPLE = 4
 
-# 資料增強的範圍（CLAUDE.md「資料增強」）
+# 資料增強的範圍（SPEC.md「資料增強」）
 ROTATION_RANGE = 3.0  # 度
 SHEAR_RANGE = 0.1
 SCALE_RANGE = (0.9, 1.1)
@@ -61,7 +61,7 @@ class Augment:
 
 
 def random_augment(rng: random.Random | None = None) -> Augment:
-    """在 CLAUDE.md 規定的範圍內均勻取樣。
+    """在 SPEC.md 規定的範圍內均勻取樣。
 
     預設用 ``random`` 模組的全域狀態：DataLoader 會替每個 worker 設不同的 seed，
     所以不同 worker 的增強不會重複。

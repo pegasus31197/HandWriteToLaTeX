@@ -1,4 +1,4 @@
-"""標註清理：修正表與移除冗餘括號（CLAUDE.md「資料」）。
+"""標註清理：修正表與移除冗餘括號（SPEC.md「資料」）。
 
 產生標註的順序：去掉外層 ``$`` → ``apply_fix``（修正表）→ ``normalize`` →
 ``strip_redundant_braces``。

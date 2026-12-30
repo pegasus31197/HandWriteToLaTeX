@@ -1,6 +1,6 @@
 """把辨識出的 LaTeX 交給 SymPy 計算或化簡（負責：joe20051119）。
 
-CLAUDE.md「Demo」：SymPy 能解析時才顯示結果；解析失敗就不顯示，不報錯。
+SPEC.md「Demo」：SymPy 能解析時才顯示結果；解析失敗就不顯示，不報錯。
 
 ``sympy.parsing.latex`` 需要 antlr4 或 lark，``requirements.txt`` 沒有，所以這裡對
 ``normalize`` 過的 token（vocab.txt 的符號集）寫一個小型遞迴下降 parser：

@@ -1,4 +1,4 @@
-# CROHME 2014 標註修正表（由 scripts/prepare_crohme.py 讀取；規則見 CLAUDE.md「資料」）
+# CROHME 2014 標註修正表（由 scripts/prepare_crohme.py 讀取；規則見 SPEC.md「資料」）
 # 每行：id <TAB> 原始標註（已去掉外層 $）<TAB> 修正後（送進 normalize 前）
 # 依筆跡判定。多數與 WAP 版標註相同；RIT_2014_191、216、217、225、51 兩邊都錯，為手寫修正。
 # 原始標註與實際讀到的不同時不套用（會列出警告）。

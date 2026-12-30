@@ -1,4 +1,4 @@
-"""LaTeX 正規化與 tokenizer。【凍結】唯一實作，規則見 CLAUDE.md。
+"""LaTeX 正規化與 tokenizer。【凍結】唯一實作，規則見 SPEC.md。
 
 對外 API：
 
@@ -491,7 +491,7 @@ def _normalize_tokens(tokens: list[str], strict: bool) -> str | None:
 
 
 def normalize(latex: str, *, strict: bool = False) -> str:
-    """把 LaTeX 字串轉成正規形式（規則見 CLAUDE.md「LaTeX 正規化」）。
+    """把 LaTeX 字串轉成正規形式（規則見 SPEC.md「LaTeX 正規化」）。
 
     Args:
         latex: 原始 LaTeX，可為標註或模型輸出。

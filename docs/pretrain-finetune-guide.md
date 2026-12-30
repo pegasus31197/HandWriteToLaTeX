@@ -1,6 +1,6 @@
 # MathWriting 預訓練 + CROHME 微調 + beam search（A–C 共用做法）
 
-12/15 決定：A、B、C 都用同一套做法，主表的比較才公平。規格以 `CLAUDE.md` 為準，本檔是操作步驟。
+12/15 決定：A、B、C 都用同一套做法，主表的比較才公平。規格以 `SPEC.md` 為準，本檔是操作步驟。
 做法與數字來自模型 C 的實驗（`docs/model-c-results.md`）。
 
 ## 1. 為什麼要做

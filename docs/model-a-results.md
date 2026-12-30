@@ -1,7 +1,7 @@
 # 模型 A（DenseNet-B + GRU decoder，無 attention）結果整理
 
 最後更新：2026-12-24。負責：billy0621。
-規格以 `CLAUDE.md` 為準；本檔整理模型 A 的實作、實驗結果、錯誤分析與審查重點。
+規格以 `SPEC.md` 為準；本檔整理模型 A 的實作、實驗結果、錯誤分析與審查重點。
 
 ## 1. 結論
 
@@ -14,7 +14,7 @@
 - **beam 5 相較 greedy**：
   - 最終版 test：ExpRate **+3.65 pp**（22.11% → 25.76%，p = 1.705e-08）；開發集：**+1.84 pp**（17.73% → 19.57%，p = 1.826e-05）。
   - 只用 CROHME 基準組：test +0.30 pp（p = 0.4531）、開發集 +0.21 pp（p = 0.3323），差異均不顯著。
-- **定位與目標說明**：模型 A 為全組的「無 attention 基準線」，僅透過 masked mean pooling 把整張影像壓成單一固定 context 向量，無法隨著解碼步驟聚焦不同符號位置。因此未達 `CLAUDE.md` 的總體目標（ExpRate ≥35%、≤2 ≥55%、SER <15%）屬架構預期，推論時間則達標（i5-10210U 平均 193.5 ms，目標 <500 ms，第 4.3 節）；短式子（1–10 token）test ExpRate 已達 48.88%（≤2 達 82.04%），但 21 token 以上大幅衰退，明確呈現缺乏 attention 的瓶頸，作為模型 B（GRU + Coverage Attention）與模型 C（Transformer）比較 attention 價值的對照。
+- **定位與目標說明**：模型 A 為全組的「無 attention 基準線」，僅透過 masked mean pooling 把整張影像壓成單一固定 context 向量，無法隨著解碼步驟聚焦不同符號位置。因此未達 `SPEC.md` 的總體目標（ExpRate ≥35%、≤2 ≥55%、SER <15%）屬架構預期，推論時間則達標（i5-10210U 平均 193.5 ms，目標 <500 ms，第 4.3 節）；短式子（1–10 token）test ExpRate 已達 48.88%（≤2 達 82.04%），但 21 token 以上大幅衰退，明確呈現缺乏 attention 的瓶頸，作為模型 B（GRU + Coverage Attention）與模型 C（Transformer）比較 attention 價值的對照。
 
 ## 2. 評估方式與注意事項
 
@@ -178,6 +178,6 @@ python -m src.train.time_inference --checkpoint a_crohme-pt_ep90_exp61.99.pt --d
 - 審查重點：
   - `src/models/model_a.py`：無 attention（masked mean pooling）、`encode`/`next_token_logprobs` 介面、呼叫共用 `beam_search()`
   - `src/train/registry.py`：同時註冊 `a`、`b`、`c`
-  - `configs/model_a.yaml`、`configs/model_a_pt.yaml`、`configs/model_a_ft.yaml`：`model` 區段一致，超參數符合 `CLAUDE.md` 與 `docs/pretrain-finetune-guide.md`
+  - `configs/model_a.yaml`、`configs/model_a_pt.yaml`、`configs/model_a_ft.yaml`：`model` 區段一致，超參數符合 `SPEC.md` 與 `docs/pretrain-finetune-guide.md`
   - `tests/test_model_a.py`：覆蓋 `Recognizer` 介面、padding 遮罩、`next_token_logprobs`、`beam_size=1` 與 greedy 一致、`beam_size=5` 過擬合與設定檔驗證
-  - 未修改任何凍結或共用檔案（`src/data/`、`src/eval/`、`src/models/base.py`、`src/models/encoder.py`、`src/models/beam_search.py`、`src/train/train.py`、`src/train/checkpoint.py`、`vocab.txt`、`scripts/`、`CLAUDE.md`）
+  - 未修改任何凍結或共用檔案（`src/data/`、`src/eval/`、`src/models/base.py`、`src/models/encoder.py`、`src/models/beam_search.py`、`src/train/train.py`、`src/train/checkpoint.py`、`vocab.txt`、`scripts/`、`SPEC.md`）

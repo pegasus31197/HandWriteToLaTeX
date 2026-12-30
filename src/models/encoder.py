@@ -10,7 +10,7 @@
 - 最後接一個 BatchNorm。channel 數：48 → 432 → 216 → 600 → 300 → 684。
 - 總共縮小 16 倍（stride 2 conv、max pool、2 次 avg pool）。
 
-介面（CLAUDE.md「模型」）：``forward(img, img_mask) -> (feat, mask)``
+介面（SPEC.md「模型」）：``forward(img, img_mask) -> (feat, mask)``
 
 - ``img``：``(B, 1, H, W)`` float32，[0, 1]，0 = 背景；``img_mask``：``(B, H, W)`` bool，
   True = padding。H、W 不是 16 的倍數時，encoder 先在右邊與下面補 0（標成 padding）。

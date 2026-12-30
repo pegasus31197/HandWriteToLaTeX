@@ -1,13 +1,13 @@
 # 模型 D（TrOCR-small 微調）結果整理
 
 最後更新：2026-12-24。負責：joe20051119。
-規格以 `CLAUDE.md` 為準；本檔只整理實驗、結果與決策，供審查。實作說明見 `src/models/model_d.py`。文中的「指南」是開發時的內部文件，不在本 repo。
+規格以 `SPEC.md` 為準；本檔只整理實驗、結果與決策，供審查。實作說明見 `src/models/model_d.py`。文中的「指南」是開發時的內部文件，不在本 repo。
 
 ## 1. 結論
 
 - **最終版 D：`d_crohme_ep16_exp74.43.pt`（`image_mode: resize`，ep16）+ beam 5。**
   CROHME 2014 test：ExpRate **41.28%**、≤1 59.94%、≤2 67.14%、SER 17.75%。
-  - `CLAUDE.md`「評估」的目標：ExpRate ≥35% ✅、≤2 ≥55% ✅、SER <15% ❌、推論 <500 ms ❌（i5-10210U 平均 1,613 ms，見第 4.4 節）。
+  - `SPEC.md`「評估」的目標：ExpRate ≥35% ✅、≤2 ≥55% ✅、SER <15% ❌、推論 <500 ms ❌（i5-10210U 平均 1,613 ms，見第 4.4 節）。
 - 影像處理 resize（直接縮放成 384×384）優於 pad（白邊補成正方形再縮放）：
   test +3.65 pp（37.63% → 41.28%，beam 5，McNemar p = 0.011）；進步集中在 11–20 token 的式子（+10.45 pp，p = 0.0003），
   ≤10 token 兩者相同。val 也是 resize 較高（74.43% vs 70.59%），選擇依據是 val。
@@ -23,7 +23,7 @@
 - **CROHME val（442 筆）只拿來挑 best epoch 與選 pad / resize**：約 45% 的標註在 train 出現過，會高估。
   最終版 val 74.43% 對上 test 41.28%，高估 33 pp（C baseline 是 34 pp）；表中另列 `unseen`（val 中標註沒出現在 train 的 245 筆，±6 pp）。
 - **沒有跑開發集**（CROHME 2016 + 2019 test）：D 只比較了 pad / resize 兩個設定，依指南用 val 決定；
-  D 只列一組（`CLAUDE.md`「評估」），之後也不再調整設定。要補的話見第 7 節。
+  D 只列一組（`SPEC.md`「評估」），之後也不再調整設定。要補的話見第 7 節。
 - **test 的使用紀錄（如實揭露）**：
   1. 12/13 pad 版訓練完，跑 test（beam 5、greedy）。
   2. 同日訓練 resize 版（pad 與 resize 都要做是指南第 3 節的要求，不是看了 test 才決定），訓練完跑 test。
@@ -59,7 +59,7 @@
 | `model_d_resize.yaml`（**最終版**） | resize | 同上 | 20 | 5e-5 | 同上 |
 
 - 兩個設定檔只差 `image_mode`（`tests/test_model_d.py` 檢查）；`model_d_resize.yaml` 補上預設值後與最終版 checkpoint 內存的 `config` 完全相同。
-- D 的訓練預算（20 epoch）是依指南的微調起點設定；`CLAUDE.md` 的公平比較預算只規範 A–C。
+- D 的訓練預算（20 epoch）是依指南的微調起點設定；`SPEC.md` 的公平比較預算只規範 A–C。
 
 ## 4. 結果
 

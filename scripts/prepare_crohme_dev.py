@@ -1,4 +1,4 @@
-"""把開發集（CROHME 2016 test + 2019 test）的 InkML 轉成 ``data/crohme_dev/``（CLAUDE.md「資料」）。
+"""把開發集（CROHME 2016 test + 2019 test）的 InkML 轉成 ``data/crohme_dev/``（SPEC.md「資料」）。
 
 原始 InkML 用 ``python -m scripts.fetch_crohme_dev`` 下載。用法（在 repo 根目錄執行）：
 

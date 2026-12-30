@@ -1,4 +1,4 @@
-"""量 CPU 推論時間（A–C 共用），照 CLAUDE.md「評估」的規格。
+"""量 CPU 推論時間（A–C 共用），照 SPEC.md「評估」的規格。
 
     python -m src.train.time_inference --checkpoint runs/c_mwft_reg/<best>.pt --data data/processed
 

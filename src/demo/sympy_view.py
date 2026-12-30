@@ -1,6 +1,6 @@
 """把辨識結果交給 SymPy：能解析時給出計算或求解結果，否則回傳 None。
 
-CLAUDE.md「Demo」：SymPy 能解析時才顯示計算或化簡結果；解析失敗就不顯示，不報錯。
+SPEC.md「Demo」：SymPy 能解析時才顯示計算或化簡結果；解析失敗就不顯示，不報錯。
 解析用 SymPy 的 lark LaTeX parser（需要 ``lark`` 套件）。``simplify`` 可能很慢，
 所以在子行程跑、超過 ``timeout`` 秒就結束子行程（``sympy_worker.py``）。不能用執行緒：
 ``9^{9^{9}}`` 這種大整數運算不釋放 GIL，背景執行緒算的時候整個書寫板伺服器都會卡住。

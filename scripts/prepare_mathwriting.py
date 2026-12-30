@@ -1,4 +1,4 @@
-"""把 MathWriting 官方 InkML 轉成與 CROHME 相同格式的預訓練資料（CLAUDE.md「資料」的輔助資料）。
+"""把 MathWriting 官方 InkML 轉成與 CROHME 相同格式的預訓練資料（SPEC.md「資料」的輔助資料）。
 
 用法（在 repo 根目錄執行）：
 
@@ -15,7 +15,7 @@
 - ``train_ink.jsonl.gz``：縮放到影像座標的筆跡（線上資料增強從這裡重新渲染）。
 - ``train/{id}.png``：未增強的影像（``--no-png`` 可略過；訓練時開資料增強用不到）。
 
-標註處理（CLAUDE.md「資料」）：用 ``normalizedLabel``，依序
+標註處理（SPEC.md「資料」）：用 ``normalizedLabel``，依序
 
 1. ``strip_redundant_braces(normalize(normalizedLabel, strict=True))`` 的 token 必須全部在
    ``vocab.txt`` 內（strict 失敗也剔除）。
@@ -28,7 +28,7 @@
 
 參考數字：第 1 步通過 112,203 筆，第 2 步剔除 9,854 筆，剩 102,349 筆。
 
-mwpt2（CLAUDE.md「資料」的擴充版，只用於模型 C 的預訓練實驗）加三個選項：
+mwpt2（SPEC.md「資料」的擴充版，只用於模型 C 的預訓練實驗）加三個選項：
 
 - ``--splits train valid test synthetic``：一併使用其他 split（一次讀完 tgz）；輸出仍是單一
   ``train`` split。

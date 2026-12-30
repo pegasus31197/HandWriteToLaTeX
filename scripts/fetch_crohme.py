@@ -1,4 +1,4 @@
-"""下載 CROHME 2014 的原始 InkML（CLAUDE.md「資料」）。
+"""下載 CROHME 2014 的原始 InkML（SPEC.md「資料」）。
 
 TC-11 的 CROHME 2014 頁面已無法連線，改從 Zenodo 上官方的 ICDAR 2023 CROHME 套件
 （CC BY-NC-SA 3.0）取出：套件的 ``TC11_CROHME23/INKML/train/CROHME2019/`` 同時含有
